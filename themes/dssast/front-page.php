@@ -50,28 +50,28 @@ if ( is_wp_error( $announcements_url ) ) {
     <h2>部门组成</h2>
     <department-container>
       <department-card>
-        <div>COMPETITIONS</div>
+        <div aria-hidden="true">COMPETITIONS</div>
         <h3>赛事部</h3>
         <p>
           组织院级算法挑战赛、智能硬件设计赛及校级赛事培育，提供赛前培训与算力支持。
         </p>
       </department-card>
       <department-card>
-        <div>ACADEMICS</div>
+        <div aria-hidden="true">ACADEMICS</div>
         <h3>学术部</h3>
         <p>
           对接导师课题组与本科生科研立项，举办学术沙龙与论文阅读分享会。
         </p>
       </department-card>
       <department-card>
-        <div>TECHNOLOGY</div>
+        <div aria-hidden="true">TECHNOLOGY</div>
         <h3>技术部</h3>
         <p>
           一只敏捷的棕色狐狸跳过懒惰的狗。
         </p>
       </department-card>
       <department-card>
-        <div>OPERATIONS</div>
+        <div aria-hidden="true">OPERATIONS</div>
         <h3>常务部</h3>
         <p>
           我能吞下玻璃而不伤身体。
@@ -82,12 +82,8 @@ if ( is_wp_error( $announcements_url ) ) {
 
   <section id="announcements" class="home-feed home-announcements" aria-labelledby="announcements-heading">
     <div class="feed-heading">
-      <div>
-        <p class="feed-eyebrow">INFORMATION</p>
-        <h2 id="announcements-heading">最新公告</h2>
-        <p class="feed-description">重要安排与最新通知，在这里及时了解。</p>
-      </div>
-      <a class="feed-all-link" href="<?php echo esc_url( $announcements_url ); ?>">查看全部公告</a>
+      <h2 id="announcements-heading">最新公告</h2>
+      <a class="feed-all-link" href="<?php echo esc_url( $announcements_url ); ?>">查看全部</a>
     </div>
     <?php if ( $announcements ) : ?>
       <ol class="announcement-list">
@@ -122,12 +118,8 @@ if ( is_wp_error( $announcements_url ) ) {
 
   <section id="news" class="home-feed home-news" aria-labelledby="news-heading">
     <div class="feed-heading">
-      <div>
-        <p class="feed-eyebrow">NEWS &amp; STORIES</p>
-        <h2 id="news-heading">新闻一览</h2>
-        <p class="feed-description">记录科创实践，也分享每一次探索。</p>
-      </div>
-      <a class="feed-all-link" href="<?php echo esc_url( home_url( '/news/' ) ); ?>">查看全部新闻</a>
+      <h2 id="news-heading">新闻一览</h2>
+      <a class="feed-all-link" href="<?php echo esc_url( home_url( '/news/' ) ); ?>">查看全部</a>
     </div>
     <?php if ( $news ) : ?>
       <div class="news-grid news-grid--count-<?php echo esc_attr( count( $news ) ); ?>">

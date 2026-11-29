@@ -1,39 +1,15 @@
 @use "../variables" as *;
 
 .front-page section.home-feed {
-    margin-bottom: clamp(3.5rem, 7vw, 6rem);
-    scroll-margin-top: 6rem;
+    // margin-bottom: clamp(3.5rem, 7vw, 6rem);
+    // scroll-margin-top: 6rem;
 
     .feed-heading {
         display: flex;
-        align-items: flex-end;
+        align-items: center;
         justify-content: space-between;
         gap: 1.5rem;
         margin-bottom: 1.75rem;
-
-        h2 {
-            margin: .35rem 0 .6rem;
-            font-size: clamp(1.7rem, 2.8vw, 2.15rem);
-            line-height: 1.4;
-            letter-spacing: -.03em;
-
-            &::before {
-                content: none;
-            }
-        }
-    }
-
-    .feed-eyebrow {
-        color: $color-logo-b;
-        font-size: .75rem;
-        font-weight: 600;
-        letter-spacing: .17em;
-    }
-
-    .feed-description {
-        color: $color-text-muted;
-        font-size: 1rem;
-        line-height: 1.8;
     }
 
     .feed-all-link {
@@ -47,12 +23,12 @@
         font-size: .875rem;
         font-weight: 500;
         white-space: nowrap;
-        transition: background-color .2s, border-color .2s;
+        transition: all .2s;
 
         &:hover {
             background: #f0f6ff;
             border-color: #bfd1eb;
-            text-decoration: none;
+            // text-decoration: none;
         }
     }
 
@@ -445,25 +421,13 @@
     }
 
     @media (max-width: 700px) {
-        margin-bottom: 3.5rem;
-
         .feed-heading {
             gap: 1rem;
             margin-bottom: 1.4rem;
-            align-items: flex-start;
-        }
-
-        .feed-description {
-            font-size: 1rem;
         }
 
         .feed-all-link {
-            margin-top: 1.85rem;
             padding: .5rem .7rem;
-        }
-
-        .feed-heading h2 {
-            font-size: 1.7rem;
         }
 
         .news-grid {

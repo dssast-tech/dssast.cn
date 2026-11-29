@@ -7,28 +7,14 @@
     margin-bottom: 2rem;
 
     h2 {
-      font-size: 2rem;
+      font-size: clamp(1.6rem, 6vw, 2rem);
       margin-block: 0.5rem;
 
       &::before {
         content: '>';
-        font-family: $font-mono;
         color: $color-logo-c;
-        font-size: 2.8rem;
-        margin-right: 1rem;
+        margin-right: 0.8rem;
       }
-    }
-
-    .latest-title {
-      display: flex;
-      place-items: center end;
-      justify-content: space-between;
-    }
-  
-    .latest-list {
-      display: flex;
-      place-items: center end;
-      justify-content: space-between;
     }
   }
 
@@ -63,12 +49,13 @@
         top: -0.2rem;
         margin-left: 20%;
         // margin-bottom: -0.25rem;
+        user-select: none;
       }
 
       > h3 {
         position: relative;
         z-index: 1;
-        font-size: 1.6rem;
+        font-size: clamp(1.4rem, 3vw, 1.6rem);
       }
 
       > p {

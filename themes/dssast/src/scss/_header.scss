@@ -21,10 +21,10 @@ body > header {
     box-shadow 0.25s ease,
     backdrop-filter 0.25s ease;
 
-  @include desktop {
-    &.is-overlay {
+  &.is-overlay {
+    margin-bottom: 0;
+    @include desktop {
       position: fixed;
-      margin-bottom: 0;
 
       &:not(.is-scrolled) {
         background-color: transparent;
@@ -70,12 +70,6 @@ body > header {
         text-decoration: none;
       }
     }
-  }
-}
-
-.home.admin-bar > header.is-overlay {
-  @include desktop {
-    top: 32px;
   }
 }
 

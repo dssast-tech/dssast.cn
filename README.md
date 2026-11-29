@@ -24,13 +24,13 @@ dssast.cn/
 npm run start
 ```
 
-待终端显示 `Ready!` 后，打开 <http://127.0.0.1:9400/> 即可进行测试。
+等终端显示 `[wp] Ready!` 后，打开 <http://127.0.0.1:3000/>。这个地址由 BrowserSync 转发到 Playground，并在文件更新时通知浏览器。`npm run serve` 可以单独在 `9400` 启动 Playground。
 
 | 修改内容 | 操作 |
 | --- | --- |
-| PHP | 刷新浏览器 |
-| SCSS | Sass 自动重新编译，编译完成后刷新浏览器 |
-| JavaScript | 运行 `npm run build:theme` 后刷新浏览器 |
+| PHP | 保存后浏览器自动刷新 |
+| SCSS | Sass 自动重新编译，浏览器自动刷新 |
+| JavaScript | 运行 `npm run build:theme`，构建完成后浏览器自动刷新 |
 | 新增插件/其他 | 重启 Playground |
 
 ### CI/CD

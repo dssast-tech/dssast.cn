@@ -7,10 +7,13 @@ import { isMainThread } from 'node:worker_threads';
 const projectRoot = new URL('../', import.meta.url);
 const themeDir = 'themes/dssast';
 const wpContent = '/wordpress/wp-content';
+const localHost = '127.0.0.1';
+const playgroundPort = 9400;
+const browserSyncPort = 3000;
 
 function runNpm(args, env = process.env) {
   const npmCli = process.env.npm_execpath;
-  if (!npmCli) throw new Error('Run this script with npm run playground.');
+  if (!npmCli) throw new Error('Run this script with npm run start.');
 
   const { error, status } = spawnSync(process.execPath, [npmCli, ...args], {
     cwd: projectRoot,
@@ -42,7 +45,7 @@ function serve() {
   runNpm([
     'exec', '--yes', '--', '@wp-playground/cli@3.1.65', 'server',
     '--php=8.5',
-    '--port=9400',
+    `--port=${playgroundPort}`,
     '--blueprint=playground/blueprint.json',
     '--blueprint-may-read-adjacent-files',
     '--define', 'DSSAST_PLAYGROUND_PLUGINS', pluginList,
@@ -51,16 +54,42 @@ function serve() {
   ], env);
 }
 
+function syncBrowser() {
+  const watchedFiles = [
+    `${themeDir}/dist/app.css`,
+    `${themeDir}/dist/app.js`,
+    `${themeDir}/style.css`,
+    `${themeDir}/**/*.php`,
+    'plugins/**/*.php',
+    'plugins/**/*.css',
+    'plugins/**/*.js',
+  ];
+
+  runNpm([
+    'exec', '--yes', '--', 'browser-sync@3.0.4', 'start',
+    `--proxy=http://${localHost}:${playgroundPort}`,
+    `--port=${browserSyncPort}`,
+    `--listen=${localHost}`,
+    `--files=${watchedFiles.join(',')}`,
+    '--ignore=**/vendor/**',
+    '--no-open',
+    '--no-ui',
+    '--no-notify',
+    '--no-ghost-mode',
+  ]);
+}
+
 function start() {
   runNpm(['--prefix', themeDir, 'ci']);
   runNpm(['run', 'build:theme']);
   runNpm([
     'exec', '--yes', '--', 'concurrently@9.2.5',
     '--kill-others',
-    '--names', 'sass,wp',
-    '--prefix-colors', 'cyan,green',
+    '--names', 'sass,wp,sync',
+    '--prefix-colors', 'cyan,green,magenta',
     `npm --prefix ${themeDir} run watch`,
     'npm run serve',
+    'node playground/start.mjs sync',
   ]);
 }
 
@@ -68,8 +97,9 @@ const entry = process.argv[1] ?? '';
 if (isMainThread && entry === fileURLToPath(import.meta.url)) {
   switch (process.argv[2] ?? 'start') {
     case 'serve': serve(); break;
+    case 'sync': syncBrowser(); break;
     case 'start': start(); break;
-    default: throw new Error('Expected start or serve.');
+    default: throw new Error('Expected start, serve, or sync.');
   }
 } else if (isMainThread && basename(entry) === 'wp-playground.js') {
   // The CLI uses isTTY for color and TERM for its cursor-based progress display.

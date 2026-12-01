@@ -2,10 +2,9 @@
 get_header(null, ['overlay' => true]);
 $announcements = dssast_home_feed( 'announcements', 5 );
 $news = dssast_home_feed( 'news', 3 );
-$announcements_url = get_term_link( 'announcements', 'category' );
-if ( is_wp_error( $announcements_url ) ) {
-    $announcements_url = add_query_arg( 'category_name', 'announcements', home_url( '/' ) );
-}
+$announcements_url = dssast_editorial_url( 'announcements' );
+$news_url = dssast_editorial_url( 'news' );
+$events = dssast_events_query( 3 );
 ?>
 
 <main class="front-page">
@@ -119,7 +118,7 @@ if ( is_wp_error( $announcements_url ) ) {
   <section id="news" class="home-feed home-news" aria-labelledby="news-heading">
     <div class="feed-heading">
       <h2 id="news-heading">新闻一览</h2>
-      <a class="feed-all-link" href="<?php echo esc_url( home_url( '/news/' ) ); ?>">查看全部</a>
+      <a class="feed-all-link" href="<?php echo esc_url( $news_url ); ?>">查看全部</a>
     </div>
     <?php if ( $news ) : ?>
       <div class="news-grid news-grid--count-<?php echo esc_attr( count( $news ) ); ?>">
@@ -165,6 +164,23 @@ if ( is_wp_error( $announcements_url ) ) {
         <span class="feed-empty-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="24" height="20" rx="3"/><circle cx="11" cy="13" r="2"/><path d="m5 23 8-7 5 4 5-6 5 7"/></svg></span>
         <div><h3>下一段故事，值得期待</h3><p>新闻发布后会在这里呈现活动图文与科创记录。</p></div>
       </div>
+    <?php endif; ?>
+  </section>
+
+  <section id="events" class="home-feed home-events" aria-labelledby="events-heading">
+    <div class="feed-heading">
+      <h2 id="events-heading">赛事介绍</h2>
+      <a class="feed-all-link" href="<?php echo esc_url( dssast_events_url() ); ?>">查看全部赛事</a>
+    </div>
+    <p class="events-intro">了解比赛方向、参赛要求与报名安排，找到适合自己的下一次挑战。</p>
+    <?php if ( $events && $events->have_posts() ) : ?>
+      <div class="events-grid">
+        <?php foreach ( $events->posts as $event_post ) : ?>
+          <?php get_template_part( 'template-parts/event-card', null, array( 'post' => $event_post ) ); ?>
+        <?php endforeach; ?>
+      </div>
+    <?php else : ?>
+      <div class="feed-empty"><div><h3>新的赛事，敬请期待</h3><p>赛事发布后将在这里展示介绍与报名安排。</p></div></div>
     <?php endif; ?>
   </section>
 </main>

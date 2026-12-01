@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isMainThread } from 'node:worker_threads';
@@ -42,14 +42,27 @@ function serve() {
     env.NODE_OPTIONS = [env.NODE_OPTIONS, `--import=${import.meta.url}`].filter(Boolean).join(' ');
   }
 
+  const demoMode = process.env.DSSAST_PLAYGROUND_DEMO === '1';
+  const siteDir = '.playground-data/wordpress';
+  const storageArgs = [];
+  if (!demoMode) {
+    mkdirSync(new URL(siteDir, projectRoot), { recursive: true });
+    storageArgs.push('--mount-dir-before-install', siteDir, '/wordpress');
+    if (existsSync(new URL(siteDir + '/wp-load.php', projectRoot))) {
+      storageArgs.push('--wordpress-install-mode=install-from-existing-files-if-needed');
+    }
+    console.log('Local WordPress database and uploads are retained in .playground-data/wordpress.');
+  }
+
   runNpm([
     'exec', '--yes', '--', '@wp-playground/cli@3.1.65', 'server',
     '--php=8.5',
     `--port=${playgroundPort}`,
-    '--blueprint=playground/blueprint.json',
+    demoMode ? '--blueprint=playground/blueprint.demo.json' : '--blueprint=playground/blueprint.json',
     '--blueprint-may-read-adjacent-files',
     '--define', 'DSSAST_PLAYGROUND_PLUGINS', pluginList,
     '--mount-dir', themeDir, `${wpContent}/${themeDir}`,
+    ...storageArgs,
     ...pluginMounts,
   ], env);
 }
@@ -99,6 +112,7 @@ if (isMainThread && entry === fileURLToPath(import.meta.url)) {
     case 'serve': serve(); break;
     case 'sync': syncBrowser(); break;
     case 'start': start(); break;
+    case 'demo': process.env.DSSAST_PLAYGROUND_DEMO = '1'; start(); break;
     default: throw new Error('Expected start, serve, or sync.');
   }
 } else if (isMainThread && basename(entry) === 'wp-playground.js') {

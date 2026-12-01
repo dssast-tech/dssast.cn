@@ -26,6 +26,12 @@ npm run start
 
 等终端显示 `[wp] Ready!` 后，打开 <http://127.0.0.1:3000/>。这个地址由 BrowserSync 转发到 Playground，并在文件更新时通知浏览器。`npm run serve` 可以单独在 `9400` 启动 Playground。
 
+日常预览使用项目下的 `.playground-data/wordpress/` 保存 WordPress、SQLite 数据库和上传文件，该目录已加入 Git 忽略。重启服务会保留后台新增、编辑、移入回收站及恢复的内容，不再自动清空数据库或重新导入示例。首次启动仅创建栏目页面入口，不发布示例文章或赛事。
+
+管理员打开 <http://127.0.0.1:3000/wp-admin/admin.php?page=dssast-view-events>，即可在“赛事管理”中新增、编辑、发布或移入回收站。赛事首页、列表和详情均读取 WordPress 数据库，只有已发布、无密码的赛事会出现在列表中。
+
+如需从仓库的虚构测试内容查看演示，先停止当前服务，再运行 `npm run demo`。该模式使用独立临时站点，不读写日常预览的持久化数据库。
+
 | 修改内容 | 操作 |
 | --- | --- |
 | PHP | 保存后浏览器自动刷新 |

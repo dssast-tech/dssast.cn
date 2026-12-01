@@ -1,0 +1,15 @@
+@use "variables" as *;
+
+.editorial-reader {
+  &__back { margin-bottom: 1.5rem; font-size: .875rem; }
+  &__meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: .75rem; color: $color-text-muted; font-size: .875rem; }
+  &__meta > span { color: $color-logo-b; font-weight: 500; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.5; margin-bottom: 1.5rem; overflow-wrap: anywhere; }
+  &__cover img { display: block; width: 100%; height: auto; margin-bottom: 1.5rem; border-radius: .75rem; }
+  &__body { font-size: 1rem; line-height: 1.9; overflow-wrap: anywhere; }
+  &__body p, &__body ul, &__body ol, &__body blockquote { margin-bottom: 1rem; }
+  &__body ul, &__body ol { padding-left: 1.5rem; }
+  &__body h2, &__body h3 { margin: 1.5rem 0 .75rem; line-height: 1.5; }
+  &__body img, &__body video { max-width: 100%; height: auto; }
+  &__body iframe { max-width: 100%; }
+}

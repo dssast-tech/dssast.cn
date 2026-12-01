@@ -89,3 +89,11 @@ body > header {
     }
   }
 }
+
+body.admin-bar > header { top: 32px; }
+@media (min-width: 601px) and (max-width: 782px) {
+  body.admin-bar > header { top: 46px; }
+}
+@media (max-width: 600px) {
+  body.admin-bar > header { top: 0; }
+}

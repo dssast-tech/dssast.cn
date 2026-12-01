@@ -1,3 +1,4 @@
 <?php
-// Render this landing page using the theme's existing content layout.
-get_template_part( 'index' );
+get_header();
+get_template_part( 'template-parts/events-list' );
+get_footer();

@@ -13,7 +13,8 @@ $header_class = $is_overlay ? 'is-overlay' : '';
 $scroll_threshold = 64;
 ?>
 
-<body>
+<body <?php body_class(); ?>>
+  <?php wp_body_open(); ?>
   <header x-data="{ mobileOpen: false, scrolled: false }" class="<?= esc_attr($header_class) ?>"
     <?php if ($is_overlay) : ?>
     x-init="scrolled = window.scrollY > <?= $scroll_threshold ?>"
@@ -28,9 +29,9 @@ $scroll_threshold = 64;
     </a>
 
     <nav>
-      <a href="<?php echo esc_url(home_url('/announcements/')); ?>">公告</a>
-      <a href="<?php echo esc_url(home_url('/news/')); ?>">新闻</a>
-      <a href="<?php echo esc_url(home_url('/events/')); ?>">赛事</a>
+      <a href="<?php echo esc_url(dssast_editorial_url('announcements')); ?>">公告</a>
+      <a href="<?php echo esc_url(dssast_editorial_url('news')); ?>">新闻</a>
+      <a href="<?php echo esc_url(dssast_events_url()); ?>">赛事</a>
       <a href="<?php echo esc_url(home_url('/notes/')); ?>">笔记</a>
     </nav>
   </header>

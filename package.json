@@ -4,6 +4,7 @@
   "scripts": {
     "build:theme": "npm --prefix themes/dssast run build:css && npm --prefix themes/dssast run build:js",
     "serve": "node playground/start.mjs serve",
-    "start": "node playground/start.mjs"
+    "start": "node playground/start.mjs",
+    "demo": "node playground/start.mjs demo"
   }
 }

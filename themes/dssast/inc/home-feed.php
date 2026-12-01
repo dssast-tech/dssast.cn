@@ -4,8 +4,28 @@
  */
 defined( 'ABSPATH' ) || exit;
 
+function dssast_home_feed_term( $category ) {
+    $slug = 'announcements' === $category ? 'dssast-announcement' : 'dssast-news';
+    $term = function_exists( 'dssast_editorial_category' )
+        ? dssast_editorial_category( $slug )
+        : get_term_by( 'slug', $slug, 'category' );
+    return $term ?: get_term_by( 'slug', $category, 'category' );
+}
+
+function dssast_editorial_url( $category ) {
+    $term = dssast_home_feed_term( $category );
+    if ( $term ) {
+        $url = get_term_link( $term );
+        if ( ! is_wp_error( $url ) ) {
+            return $url;
+        }
+    }
+    return add_query_arg( 'category_name', $category, home_url( '/' ) );
+}
+
 function dssast_home_feed( $category, $limit ) {
     $category = 'announcements' === $category ? 'announcements' : 'news';
+    $term = dssast_home_feed_term( $category );
     $now = current_datetime()->getTimestamp();
     $recent_since = $now - 3 * DAY_IN_SECONDS;
 
@@ -13,7 +33,7 @@ function dssast_home_feed( $category, $limit ) {
         'post_type' => 'post',
         'post_status' => 'publish',
         'has_password' => false,
-        'category_name' => $category,
+        'category_name' => $term ? $term->slug : $category,
         'posts_per_page' => $limit,
         'ignore_sticky_posts' => true,
         'no_found_rows' => true,

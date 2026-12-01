@@ -1,5 +1,6 @@
 <?php
 require_once get_template_directory() . '/inc/home-feed.php';
+require_once get_template_directory() . '/inc/events.php';
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
@@ -24,3 +25,12 @@ add_action('wp_enqueue_scripts', function () {
         ]);
     }
 });
+
+/** Keep legacy /news/ and /announcements/ page URLs on the matching archive. */
+add_action( 'template_redirect', function () {
+    if ( is_page( 'news' ) || is_page( 'announcements' ) ) {
+        $category = is_page( 'announcements' ) ? 'announcements' : 'news';
+        wp_safe_redirect( dssast_editorial_url( $category ), 302, 'DSSAST' );
+        exit;
+    }
+} );

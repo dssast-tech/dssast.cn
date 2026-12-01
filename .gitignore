@@ -1,3 +1,5 @@
 # random junk
 .DS_Store
 *.log
+# Local WordPress installation, SQLite database and uploads
+/.playground-data/

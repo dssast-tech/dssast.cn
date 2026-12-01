@@ -14,24 +14,24 @@ add_action( 'admin_menu', function () {
     add_action( 'load-' . $dashboard, 'dssast_enqueue_admin_style' );
 
     $views = dssast_management_views();
-    $notes_menu = 'edit.php?post_type=dssast_note';
-    remove_submenu_page( $notes_menu, $notes_menu );
-    foreach ( array( 'notes', 'pending' ) as $position => $key ) {
-        $view = $views[ $key ];
-        $screen = add_submenu_page(
-            $notes_menu,
-            $view['title'],
-            $view['title'],
-            'manage_options',
-            'dssast-view-' . $key,
-            function () use ( $key ) { dssast_management_list( $key ); },
-            $position
-        );
-        if ( $screen ) {
-            add_action( 'load-' . $screen, function () use ( $key ) {
-                dssast_enqueue_admin_style();
-                add_filter( 'submenu_file', function () use ( $key ) { return 'dssast-view-' . $key; } );
-            } );
+    $grouped_views = array(
+        'dssast_note' => array( 'notes', 'pending' ),
+        'dssast_competition' => array( 'events' ),
+    );
+    foreach ( $grouped_views as $post_type => $keys ) {
+        $parent = 'edit.php?post_type=' . $post_type;
+        remove_submenu_page( $parent, $parent );
+        foreach ( $keys as $position => $key ) {
+            $view = $views[$key];
+            $screen = add_submenu_page( $parent, $view['title'], 'events' === $key ? '赛事列表' : $view['title'],
+                'manage_options', 'dssast-view-' . $key,
+                function () use ( $key ) { dssast_management_list( $key ); }, $position );
+            if ( $screen ) {
+                add_action( 'load-' . $screen, function () use ( $key ) {
+                    dssast_enqueue_admin_style();
+                    add_filter( 'submenu_file', function () use ( $key ) { return 'dssast-view-' . $key; } );
+                } );
+            }
         }
     }
 
@@ -84,6 +84,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 
 function dssast_management_views() {
     return array(
+        'events' => array( 'title' => '赛事管理', 'type' => 'dssast_competition', 'category' => '' ),
         'notes' => array( 'title' => '全部笔记', 'type' => 'dssast_note', 'category' => '' ),
         'pending' => array( 'title' => '待审核笔记', 'type' => 'dssast_note', 'category' => '' ),
         'news' => array( 'title' => '新闻管理', 'type' => 'post', 'category' => 'dssast-news' ),
@@ -156,7 +157,7 @@ function dssast_management_page() {
             'title' => '赛事管理',
             'icon' => 'awards',
             'description' => '维护赛事介绍、进度、报名时间和链接。',
-            'primary' => array( '赛事列表', $event_list ),
+            'primary' => array( '赛事列表', dssast_view_url( 'events' ) ),
             'actions' => array(
                 array( '添加赛事', $new_event ),
                 array( '赛事分类', admin_url( 'edit-tags.php?taxonomy=dssast_competition_category&post_type=dssast_competition' ) ),
@@ -271,11 +272,15 @@ function dssast_management_list( $key ) {
         }
     }
 
+    if ( 'events' === $key ) { $args['update_post_meta_cache'] = true; }
     $query = new WP_Query( $args );
     update_post_author_caches( $query->posts );
     $add_url = $pending ? '' : dssast_new_content_url( $view );
-    $add_label = array( 'notes' => '添加笔记', 'news' => '添加新闻', 'announcements' => '添加公告' );
+    $add_label = array( 'events' => '添加赛事', 'notes' => '添加笔记', 'news' => '添加新闻', 'announcements' => '添加公告' );
     $headings = array( 'title' => '标题', 'author' => '作者', 'status' => '状态', 'date' => $pending ? '更新时间' : '日期', 'actions' => '操作' );
+    if ( 'events' === $key ) {
+        $headings = array( 'title' => '标题', 'status' => '发布状态', 'event_status' => '赛事状态', 'event_date' => '赛事日期', 'actions' => '操作' );
+    }
     $status_labels = array( 'publish' => '已发布', 'pending' => '待审核', 'draft' => '草稿', 'future' => '已定时', 'private' => '私密' );
     ?>
     <div class="wrap dssast-admin">
@@ -294,6 +299,9 @@ function dssast_management_list( $key ) {
                     <a class="dssast-text-link" href="<?php echo esc_url( dssast_view_url( $key ) ); ?>">清除搜索</a>
                 <?php endif; ?>
             </form>
+            <?php if ( 'events' === $key ) : ?>
+                <a class="dssast-text-link" href="<?php echo esc_url( add_query_arg( array( 'post_type' => 'dssast_competition', 'post_status' => 'trash' ), admin_url( 'edit.php' ) ) ); ?>">回收站</a>
+            <?php endif; ?>
             <?php if ( $add_url ) : ?>
                 <a class="button button-primary" href="<?php echo esc_url( $add_url ); ?>"><?php echo esc_html( $add_label[ $key ] ); ?></a>
             <?php endif; ?>
@@ -324,13 +332,30 @@ function dssast_management_list( $key ) {
                                 ?>
                                 <tr>
                                     <th scope="row"><?php echo esc_html( $title ); ?></th>
+                                    <?php if ( 'events' !== $key ) : ?>
                                     <td><?php echo esc_html( get_the_author_meta( 'display_name', $item->post_author ) ?: '—' ); ?></td>
+                                    <?php endif; ?>
                                     <td><?php dssast_state_badge( $item->post_status, $status_labels[ $item->post_status ] ?? $item->post_status ); ?></td>
+                                    <?php if ( 'events' === $key ) :
+                                        $event_status = get_post_meta( $item->ID, 'dssast_status', true );
+                                        $event_status = is_string( $event_status ) ? $event_status : '';
+                                        $event_date = get_post_meta( $item->ID, 'dssast_date', true );
+                                        $event_labels = dssast_statuses();
+                                        ?>
+                                        <td><?php dssast_state_badge( $event_status, $event_labels[$event_status] ?? '未设置' ); ?></td>
+                                        <td><?php if ( is_string( $event_date ) && '' !== $event_date ) : ?><time datetime="<?php echo esc_attr( $event_date ); ?>"><?php echo esc_html( $event_date ); ?></time><?php else : ?>未设置<?php endif; ?></td>
+                                    <?php endif; ?>
+                                    <?php if ( 'events' !== $key ) : ?>
                                     <td><?php if ( $timestamp ) : ?>
                                         <time datetime="<?php echo esc_attr( $timestamp->format( DATE_W3C ) ); ?>"><?php echo esc_html( $timestamp->format( 'Y-m-d H:i' ) ); ?></time>
                                     <?php else : echo '—'; endif; ?></td>
+                                    <?php endif; ?>
                                     <td><?php if ( $edit_url ) : ?>
                                         <a class="dssast-text-link" href="<?php echo esc_url( $edit_url ); ?>" aria-label="<?php echo esc_attr( ( $pending ? '审核' : '编辑' ) . '《' . $title . '》' ); ?>"><?php echo $pending ? '审核' : '编辑'; ?></a>
+                                    <?php endif; ?>
+                                    <?php if ( 'events' === $key && current_user_can( 'delete_post', $item->ID ) ) : ?>
+                                        <span aria-hidden="true"> · </span>
+                                        <a class="dssast-text-link" href="<?php echo esc_url( get_delete_post_link( $item->ID, '', false ) ); ?>" aria-label="<?php echo esc_attr( '将《' . $title . '》移入回收站' ); ?>">移入回收站</a>
                                     <?php endif; ?></td>
                                 </tr>
                             <?php endforeach; ?>

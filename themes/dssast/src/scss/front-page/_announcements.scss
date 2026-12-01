@@ -1,19 +1,24 @@
 @use "../variables" as *;
 
-.front-page section.home-announcements {
-    .announcement-list {
-        list-style: none;
-        border: 1px solid $color-border;
-        border-radius: .85rem;
-        overflow: hidden;
-        background: #fff;
+.front-page #announcements > ol {
+    list-style: none;
+    isolation: isolate;
 
-        >li+li {
-            border-top: 1px solid $color-border;
-        }
+    > li + li {
+        border-top: 1px solid $color-border;
     }
 
-    .announcement-item {
+    > li:first-child > article > a {
+        border-start-start-radius: $radius-card;
+        border-start-end-radius: $radius-card;
+    }
+
+    > li:last-child > article > a {
+        border-end-start-radius: $radius-card;
+        border-end-end-radius: $radius-card;
+    }
+
+    article {
         width: 100%;
         max-width: none;
         min-width: 0;
@@ -21,7 +26,8 @@
         padding: 0;
     }
 
-    .announcement-link {
+    article > a {
+        position: relative;
         display: grid;
         grid-template-columns: 5.4rem minmax(0, 1fr) auto;
         align-items: center;
@@ -30,11 +36,13 @@
         color: $color-text;
 
         &[href] {
-            transition: background-color .2s;
+            transition: background-color .2s ease, box-shadow .2s ease;
 
-            &:hover {
+            &:hover,
+            &:focus-visible {
+                z-index: 1;
                 background: #f7faff;
-                text-decoration: none;
+                box-shadow: $shadow-card-raised;
 
                 h3 {
                     color: $color-logo-b;
@@ -43,7 +51,7 @@
         }
     }
 
-    .announcement-date {
+    article time {
         display: grid;
         justify-items: center;
         align-content: center;
@@ -67,7 +75,7 @@
         }
     }
 
-    .announcement-copy {
+    article a > div {
         min-width: 0;
 
         h3 {
@@ -91,13 +99,13 @@
         }
     }
 
-    .announcement-read {
+    article a > span {
         font-size: .875rem;
         color: #647c9d;
         white-space: nowrap;
     }
 
-    .announcement-badge {
+    h3 > span + span {
         display: inline-block;
         margin-left: .5rem;
         padding: .0625rem .375rem;
@@ -112,44 +120,44 @@
     }
 
     @media (max-width: 700px) {
-        .announcement-link {
+        article > a {
             grid-template-columns: 4rem minmax(0, 1fr);
             gap: 1rem;
             padding: 1.25rem 1rem;
         }
 
-        .announcement-date {
+        article time {
             min-height: 4.1rem;
         }
 
-        .announcement-date>span:first-child {
+        article time > span:first-child {
             font-size: 1.35rem;
         }
 
-        .announcement-copy h3 {
+        article a > div h3 {
             font-size: 1rem;
             line-height: 1.75;
         }
 
-        .announcement-copy p {
+        article a > div p {
             -webkit-line-clamp: 2;
         }
 
-        .announcement-read {
+        article a > span {
             display: none;
         }
     }
 
     @media (max-width: 430px) {
-        .announcement-link {
+        article > a {
             padding: 1.1rem .85rem;
             gap: .85rem;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .announcement-link,
-        .announcement-copy h3 {
+        article > a[href],
+        article a > div h3 {
             transition: none;
         }
     }

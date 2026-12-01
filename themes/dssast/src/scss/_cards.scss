@@ -1,0 +1,48 @@
+@use "variables" as *;
+
+%card {
+  border: 0;
+  border-radius: $radius-card;
+  background: $color-surface;
+  box-shadow: $shadow-card;
+}
+
+#announcements > ol {
+  @extend %card;
+}
+
+#announcements > ol > li > article > a,
+news-card > a,
+event-card > a {
+  &,
+  &:hover,
+  &:focus-visible {
+    text-decoration-line: none;
+  }
+
+  @include link-underline(":is(h2, h3) > span:first-child");
+}
+
+department-card,
+news-card,
+event-card,
+note-card,
+note-intro,
+note-guide,
+.notes-local__content .content-list > article,
+body .dssast-content-list > article,
+body .dssast-competitions > article,
+body .dssast-details {
+  @extend %card;
+  overflow: clip;
+  transition: box-shadow 0.2s ease;
+
+  &:hover,
+  &:has(:focus-visible) {
+    box-shadow: $shadow-card-hover;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

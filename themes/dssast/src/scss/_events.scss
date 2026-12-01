@@ -1,47 +1,35 @@
 @use "variables" as *;
 
-.events-grid {
+event-container {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
-.front-page .home-events { scroll-margin-top: calc($header-height + 2rem); }
+.front-page #events { scroll-margin-top: calc($header-height + 2rem); }
 
-.front-page .home-events .events-intro {
-  margin: -0.5rem 0 1.5rem;
-  color: $color-text-muted;
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
-.event-card {
-  width: 100%;
-  max-width: none;
+event-card {
+  display: block;
   min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 1px solid $color-border;
-  border-radius: .85rem;
-  overflow: hidden;
-  background: $color-bg;
-  transition: border-color .2s, box-shadow .2s;
 
-  &:has(a:hover) {
-    border-color: #bed2e8;
-    box-shadow: $shadow-md;
-  }
-  &__link {
+  > a {
     display: flex;
     flex-direction: column;
     height: 100%;
     color: $color-text;
-    &:hover { text-decoration: none; }
     &:focus-visible { outline: 3px solid $color-logo-b; outline-offset: -3px; }
   }
-  &__cover { position: relative; aspect-ratio: 1.9; overflow: hidden; background: #eaf2fb; }
-  &__image { display: block; width: 100%; height: 100%; object-fit: cover; }
-  &__placeholder {
+}
+
+event-cover {
+  position: relative;
+  aspect-ratio: 1.9;
+  overflow: hidden;
+  background: #eaf2fb;
+
+  > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  > div {
     position: absolute;
     inset: 0;
     padding: 1.4rem;
@@ -50,7 +38,7 @@
     span { position: relative; z-index: 1; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; }
     svg { position: absolute; width: 9rem; right: 1.25rem; top: 1.5rem; opacity: .3; }
   }
-  &__status {
+  > [data-status] {
     position: absolute;
     left: 1.25rem;
     bottom: 1.1rem;
@@ -61,14 +49,21 @@
     color: $color-text-muted;
     font-size: .875rem;
     font-weight: 500;
-    &--open { background: $color-logo-b; border-color: $color-logo-b; color: white; }
-    &--cancelled { color: #924c47; }
+    &[data-status="open"] { background: $color-logo-b; border-color: $color-logo-b; color: white; }
+    &[data-status="cancelled"] { color: #924c47; }
   }
-  &__body { display: flex; flex: 1; flex-direction: column; padding: 1.4rem; }
-  &__category { margin-bottom: .5rem; color: $color-logo-b; font-size: .875rem; }
-  &__title { margin: 0 0 .7rem; font-size: 1.25rem; line-height: 1.6; overflow-wrap: anywhere; }
-  &__summary { margin-bottom: 1.2rem; color: $color-text-muted; font-size: 1rem; line-height: 1.8; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-  &__meta {
+}
+
+event-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.4rem;
+
+  > p:first-child { margin-bottom: .5rem; color: $color-logo-b; font-size: .875rem; }
+  > :is(h2, h3) { margin: 0 0 .7rem; font-size: 1.25rem; line-height: 1.6; overflow-wrap: anywhere; }
+  > :is(h2, h3) + p { margin-bottom: 1.2rem; color: $color-text-muted; font-size: 1rem; line-height: 1.8; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  > dl {
     display: grid;
     gap: .5rem;
     margin-top: auto;
@@ -79,7 +74,7 @@
     dt { color: $color-text-muted; }
     dd { margin: 0; }
   }
-  &__read { margin-top: 1.1rem; color: $color-logo-b; font-size: .875rem; font-weight: 500; }
+  > span { margin-top: 1.1rem; color: $color-logo-b; font-size: .875rem; font-weight: 500; }
 }
 
 .events-page {
@@ -91,7 +86,6 @@
   &__eyebrow { margin-bottom: .5rem; color: $color-logo-b; font-size: .875rem; letter-spacing: .1em; }
   h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: .65rem; }
   &__heading > p:last-child { color: $color-text-muted; font-size: 1rem; line-height: 1.8; }
-  &__empty { padding: 2rem; border: 1px solid $color-border; border-radius: .75rem; color: $color-text-muted; }
 }
 
 .event-reader {
@@ -104,17 +98,14 @@
   &__body p, &__body ul, &__body ol { margin-bottom: 1rem; }
   &__body ul, &__body ol { padding-left: 1.5rem; }
   &__body img { max-width: 100%; height: auto; }
-  .dssast-details { margin-top: 2rem; padding: 1.5rem; border: 1px solid $color-border; border-radius: .75rem; background: $color-surface; }
+  .dssast-details { margin-top: 2rem; padding: 1.5rem; }
   .dssast-details h2 { font-size: 1.25rem; margin-bottom: 1rem; }
   .dssast-registration { display: inline-block; padding: .55rem 1rem; border-radius: .4rem; background: $color-logo-b; color: white; }
 }
 
 @media (max-width: 1000px) {
-  .events-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  event-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
-  .events-grid { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .event-card { transition: none; }
+  event-container { grid-template-columns: 1fr; }
 }

@@ -31,16 +31,7 @@
       position: relative;
       display: block;
       z-index: 0;
-      background: $color-surface;
       padding: 1rem;
-      border-radius: 1rem;
-      transition: box-shadow 0.2s ease;
-      box-shadow: $shadow-card;
-      overflow: clip;
-
-      &:hover {
-        box-shadow: $shadow-card-hover;
-      }
 
       > div {
         position: absolute;

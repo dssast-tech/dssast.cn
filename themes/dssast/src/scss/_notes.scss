@@ -38,26 +38,22 @@
   h1 { margin-block: .6rem; }
 }
 
-.submission-guide {
+note-guide {
+  display: block;
   margin: 1rem 0 2rem;
   padding: 1.25rem clamp(1rem, 3vw, 1.65rem);
-  background: $color-surface;
-  border-inline-start: .25rem solid $color-logo-b;
-  border-radius: $radius-md;
   h2 { margin-bottom: .5rem; }
   details { margin-top: .75rem; border-top: 1px solid $color-border; padding-top: .6rem; }
   summary { cursor: pointer; color: $color-logo-a; font-weight: 600; }
   summary:focus-visible { outline: 2px solid $color-logo-b; outline-offset: 3px; }
   details p, dt { margin-top: .5rem; }
   dt { font-weight: 600; }
-  &__email { margin-block: .65rem; font-weight: 600; }
+  .submission-guide__email { margin-block: .65rem; font-weight: 600; }
 }
 
-.notes-library__intro {
+note-intro {
+  display: block;
   padding: clamp(1.15rem, 3vw, 2rem);
-  border-radius: .7rem;
-  border-left: .25rem solid $color-logo-b;
-  background: linear-gradient(110deg, #ecf3fb, #f5f2fb);
   h2 { color: $color-logo-a; }
   p { color: $color-text-muted; margin-top: .4rem; }
   a { text-decoration: underline; text-underline-offset: .18em; }
@@ -104,19 +100,15 @@
   }
 }
 
-.notes-grid {
+note-container {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   align-items: start;
 }
 
-.notes-group {
+note-card {
   min-width: 0;
-  border: 1px solid $color-border;
-  border-radius: .625rem;
-  box-shadow: $shadow-xs;
-  overflow: hidden;
   h3 {
     padding: .7rem 1.1rem;
     background: $color-surface;
@@ -128,7 +120,7 @@
   li { padding: .6rem 0; overflow-wrap: anywhere; }
   li:not([hidden]) ~ li:not([hidden]) { border-top: 1px solid $color-border; }
   a { font-weight: 600; }
-  &__meta { display: block; font-size: .875rem; color: $color-text-muted; }
+  li > span { display: block; font-size: .875rem; color: $color-text-muted; }
 }
 
 .notes-local {
@@ -140,11 +132,10 @@
 .notes-local__content {
   > * + * { margin-top: 1rem; }
   article { max-width: none; margin: 0; }
-  .content-list > article { border: 1px solid $color-border; border-radius: .625rem; padding: 1rem; }
+  .content-list > article { padding: 1rem; }
   article h2 { font-size: 1.15rem; }
 }
 .notes-more { display: inline-block; margin-top: .75rem; }
-.notes-empty { background: $color-surface; padding: 1rem; }
 
 .note-reader {
   overflow-wrap: anywhere;
@@ -169,7 +160,7 @@
 }
 
 @media (max-width: 650px) {
-  .notes-grid { grid-template-columns: minmax(0, 1fr); }
+  note-container { grid-template-columns: minmax(0, 1fr); }
   .notes-filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     label:first-child { grid-column: 1 / -1; }

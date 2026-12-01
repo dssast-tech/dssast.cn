@@ -9,7 +9,7 @@
 		<?php if ( post_password_required() ) : ?>
 			<?php the_content(); ?>
 		<?php else : ?>
-			<section class="submission-guide" aria-labelledby="submission-guide-heading">
+			<note-guide role="region" aria-labelledby="submission-guide-heading">
 				<h2 id="submission-guide-heading">投稿须知</h2>
 				<p>请通过电子邮件投稿，将 Markdown 原稿、PDF 或可访问的稿件链接随邮件发来。</p>
 				<?php the_content(); ?>
@@ -31,7 +31,7 @@
 					<p>Markdown 如含插图，请用相对路径引用，将原稿和图片一起打包为邮件附件，或在邮件中附上共享文件夹链接。已有相同主题时，请说明你的补充或适用学期。</p>
 					<p>请确认有权公开分享正文和配图。稿件采用后会按约定署名发布。</p>
 				</details>
-			</section>
+			</note-guide>
 		<?php endif; ?>
 	<?php endwhile; ?>
 </main>

@@ -8,7 +8,7 @@ $events = dssast_events_query( 3 );
 ?>
 
 <main class="front-page">
-  <section class="hero">
+  <section id="hero">
     <div class="hero-container">
       <h1 class="hero-title" aria-label="DSSAST">
         <svg class="hero-svg" viewBox="0 0 1000 180" aria-hidden="true">
@@ -45,35 +45,35 @@ $events = dssast_events_query( 3 );
     <div class="hero-mask"></div>
   </section>
 
-  <section class="departments">
+  <section id="departments">
     <h2>部门组成</h2>
     <department-container>
       <department-card>
         <div aria-hidden="true">COMPETITIONS</div>
         <h3>赛事部</h3>
         <p>
-          组织院级算法挑战赛、智能硬件设计赛及校级赛事培育，提供赛前培训与算力支持。
+          策划运营书院品牌科创赛事与论坛，统筹校内外竞赛的联络与组织。
         </p>
       </department-card>
       <department-card>
         <div aria-hidden="true">ACADEMICS</div>
         <h3>学术部</h3>
         <p>
-          对接导师课题组与本科生科研立项，举办学术沙龙与论文阅读分享会。
+          策划主办 Diversity-Talk 微沙龙与 Diversity-Day 学术节，组织师生学术交流。
         </p>
       </department-card>
       <department-card>
         <div aria-hidden="true">TECHNOLOGY</div>
         <h3>技术部</h3>
         <p>
-          一只敏捷的棕色狐狸跳过懒惰的狗。
+          承担官网开发运维、THUAI 开发及院系信息化支持，组织技术分享与寒培&暑培。
         </p>
       </department-card>
       <department-card>
         <div aria-hidden="true">OPERATIONS</div>
         <h3>常务部</h3>
         <p>
-          我能吞下玻璃而不伤身体。
+          推进项目管理、文档记录、物料制作与团建，维护运行流程并协调跨部门事务。
         </p>
       </department-card>
     </department-container>

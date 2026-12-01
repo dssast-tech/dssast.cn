@@ -25,12 +25,15 @@
   71.11%, 100% { opacity: 1; }
 }
 
-section.hero {
+section#hero {
   width: 100%;
   height: clamp(380px, 60svh, 620px);
   position: relative;
   --hero-y-extent: 40px;
   --hero-spacing: 8px;
+
+  margin-bottom: -4rem;
+  z-index: -1;
 
   @include mobile {
     height: clamp(300px, 40svh, 560px);

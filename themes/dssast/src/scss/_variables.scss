@@ -16,6 +16,7 @@ $font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 $container-width: 68rem;
 $header-height: 4rem;
 $radius-md: 0.375rem;
+$radius-card: 1rem;
 
 $shadow-color: #20296e;
 
@@ -33,9 +34,38 @@ $shadow-lg:
 $shadow-card:
   0 0 0 1px rgba($shadow-color, 0.06),
   0 2px 6px -1px rgba($shadow-color, 0.06);
+$shadow-card-raised: 0 12px 24px -6px rgba($shadow-color, 0.13);
 $shadow-card-hover:
   0 0 0 1px rgba($shadow-color, 0.10),
-  0 12px 24px -6px rgba($shadow-color, 0.13);
+  $shadow-card-raised;
+
+@mixin link-underline($target: "&") {
+  #{$target} {
+    text-decoration-color: $color-brand-a;
+    text-underline-offset: .2em;
+
+    @supports (text-decoration-inset: 50%) {
+      text-decoration-line: underline;
+      text-decoration-inset: 50%;
+      transition: text-decoration-inset 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    #{$target} {
+      text-decoration-line: underline;
+
+      @supports (text-decoration-inset: 50%) {
+        text-decoration-inset: 0;
+      }
+    }
+  }
+}
 
 @mixin mobile {
   // tailwind md breakpoint is 768px,

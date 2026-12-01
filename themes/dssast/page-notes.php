@@ -43,10 +43,10 @@ get_header();
 
 			<?php if ( $courses ) : ?>
 				<section id="course-library" class="notes-library" aria-labelledby="library-heading" data-note-library>
-					<div class="notes-library__intro">
+					<note-intro>
 						<h2 id="library-heading">课程资料目录</h2>
 						<p>按课程、作者或标题查找笔记。选择“本站原稿”可在本站阅读作者提供的全文；“软院 ReadMe”条目链接到<a href="https://ssast-readme.github.io/">软院科协原文</a>。</p>
-					</div>
+					</note-intro>
 					<div class="notes-filters" data-filters hidden>
 						<label>搜索笔记<input data-query type="search" placeholder="输入课程名、标题或作者"></label>
 						<label>课程或专题<select data-course><option value="">全部课程与专题</option>
@@ -64,15 +64,15 @@ get_header();
 						<span role="status" data-count><?php printf( '%d 个课程或专题 · %d 条资料', count( $courses ), $note_count ); ?></span>
 						<button type="button" data-reset hidden>清除筛选</button>
 					</div>
-					<div class="notes-grid">
+					<note-container>
 						<?php foreach ( $courses as $course => $items ) : ?>
-							<section class="notes-group" data-group="<?php echo esc_attr( $course ); ?>">
+							<note-card data-group="<?php echo esc_attr( $course ); ?>">
 								<h3><?php echo esc_html( $course ); ?></h3>
 								<ul>
 									<?php foreach ( $items as $item ) : ?>
 										<li data-formats="<?php echo esc_attr( implode( '|', $item['formats'] ) ); ?>" data-source-kind="<?php echo empty( $item['local'] ) ? 'readme' : 'local'; ?>">
 											<a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a>
-											<span class="notes-group__meta"><?php
+											<span><?php
 												if ( ! empty( $item['credit'] ) && ! empty( $item['credit_url'] ) ) {
 													printf( '<a rel="author" href="%s">%s</a> · ', esc_url( $item['credit_url'] ), esc_html( $item['credit'] ) );
 												}
@@ -85,10 +85,10 @@ get_header();
 										</li>
 									<?php endforeach; ?>
 								</ul>
-							</section>
+							</note-card>
 						<?php endforeach; ?>
-					</div>
-					<p class="notes-empty" data-empty hidden>没有找到匹配的资料。可以换个关键词，或清除筛选。</p>
+					</note-container>
+					<p data-empty hidden>暂无匹配资料</p>
 				</section>
 			<?php endif; ?>
 

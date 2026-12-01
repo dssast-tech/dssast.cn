@@ -9,15 +9,15 @@ $events = dssast_events_query( 12, $page, true );
         <p>了解比赛方向、参赛要求与报名安排，找到适合自己的下一次挑战。</p>
     </div>
     <?php if ( $events && $events->have_posts() ) : ?>
-        <div class="events-grid">
+        <event-container>
             <?php foreach ( $events->posts as $event_post ) : ?>
                 <?php get_template_part( 'template-parts/event-card', null, array( 'post' => $event_post, 'heading' => 'h2' ) ); ?>
             <?php endforeach; ?>
-        </div>
+        </event-container>
         <?php if ( $events->max_num_pages > 1 ) : ?>
             <nav class="pagination" aria-label="赛事分页"><?php echo paginate_links( array( 'total' => $events->max_num_pages, 'current' => $page, 'prev_text' => '上一页', 'next_text' => '下一页' ) ); ?></nav>
         <?php endif; ?>
     <?php else : ?>
-        <p class="events-page__empty">暂无已发布的赛事，后续安排将在这里更新。</p>
+        <p data-empty>暂无赛事</p>
     <?php endif; ?>
 </main>

@@ -33,5 +33,6 @@ $scroll_threshold = 64;
       <a href="<?php echo esc_url(dssast_editorial_url('news')); ?>">新闻</a>
       <a href="<?php echo esc_url(dssast_events_url()); ?>">赛事</a>
       <a href="<?php echo esc_url(home_url('/notes/')); ?>">笔记</a>
+      <a href="<?php echo esc_url(home_url('/mailbox/')); ?>">科协信箱</a>
     </nav>
   </header>

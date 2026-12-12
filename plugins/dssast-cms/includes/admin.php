@@ -153,6 +153,12 @@ function dssast_management_page() {
         array( '已发布赛事', $events, add_query_arg( 'post_status', 'publish', $event_list ) ),
     );
     $cards = array(
+        'mailbox' => array(
+            'title' => '科协信箱', 'icon' => 'email-alt',
+            'description' => '查看匿名意见、答复来信并选择公开问答。',
+            'primary' => array( '来信列表', dssast_mailbox_admin_url() ),
+            'actions' => array( array( '待处理来信', dssast_mailbox_admin_url( array( 'status' => 'pending' ) ) ) ),
+        ),
         'events' => array(
             'title' => '赛事管理',
             'icon' => 'awards',

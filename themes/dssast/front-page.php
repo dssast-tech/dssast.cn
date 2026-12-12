@@ -176,6 +176,12 @@ $events = dssast_events_query( 3 );
       <p data-empty>暂无赛事</p>
     <?php endif; ?>
   </section>
+  <section aria-labelledby="mailbox-home-heading">
+    <div class="mailbox-home">
+      <div><h2 id="mailbox-home-heading">科协信箱</h2><p>想法、建议或疑问，匿名告诉我们。也来看看科协的公开答复。</p></div>
+      <a href="<?php echo esc_url( home_url( '/mailbox/' ) ); ?>">写信与查看答复</a>
+    </div>
+  </section>
 </main>
 
 <?php get_footer(); ?>

@@ -613,3 +613,7 @@
         transition: none;
     }
 }
+
+.dssast-mailbox-panel { max-width: 880px; background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; padding: 24px; margin-top: 20px; }
+.dssast-mailbox-original { white-space: pre-wrap; overflow-wrap: anywhere; background: #f5f7fa; padding: 18px; border-radius: 8px; margin: 16px 0 24px; font-size: 14px; }
+.dssast-mailbox-action { display: inline-block; margin-left: 12px; }

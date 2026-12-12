@@ -97,3 +97,9 @@ body.admin-bar > header { top: 32px; }
 @media (max-width: 600px) {
   body.admin-bar > header { top: 0; }
 }
+
+@media (max-width: 600px) {
+  body > header { height: auto; min-height: 4rem; flex-wrap: wrap; gap: .25rem 1rem; padding-block: .5rem;
+    > nav { flex-wrap: wrap; column-gap: 1rem; row-gap: .1rem; font-size: .875rem; }
+  }
+}
